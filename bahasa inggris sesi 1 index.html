@@ -1,0 +1,223 @@
+import React, { useState } from 'react';
+import { 
+  ChevronRight, 
+  Settings, 
+  Search, 
+  Check, 
+  Bookmark, 
+  Home, 
+  LayoutDashboard, 
+  ChevronDown,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Twitter,
+  Smartphone,
+  Apple
+} from 'lucide-react';
+
+export default function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-800 flex overflow-x-hidden">
+      
+      {/* Hide Sidebars Tab */}
+      <div className="fixed left-0 top-64 bg-[#23528b] text-white px-1 py-4 text-xs cursor-pointer z-50 flex items-center justify-center writing-vertical" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
+        Hide sidebars
+      </div>
+
+      <div className="flex-1 flex flex-col w-full">
+        {/* Top Navbar */}
+        <div className="bg-[#23528b] text-white text-xs py-1 px-4 flex justify-between items-center">
+          <div className="flex gap-4 items-center ml-12 lg:ml-64">
+            <span className="hover:underline cursor-pointer">Perpustakaan Digital</span>
+            <span className="hover:underline cursor-pointer">My UT</span>
+            <div className="flex gap-2 items-center ml-2">
+              <Facebook size={14} className="cursor-pointer" />
+              <Instagram size={14} className="cursor-pointer text-pink-400" />
+              <Linkedin size={14} className="cursor-pointer text-blue-300" />
+              <Twitter size={14} className="cursor-pointer text-blue-400" />
+              <Smartphone size={14} className="cursor-pointer text-green-400" />
+              <Apple size={14} className="cursor-pointer text-gray-300" />
+            </div>
+          </div>
+        </div>
+
+        {/* Main Header */}
+        <div className="bg-white py-3 px-6 border-b flex justify-between items-center shadow-sm ml-10 md:ml-0">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-[#23528b] rounded-full flex items-center justify-center text-white font-bold relative overflow-hidden">
+              <div className="absolute w-full h-full border-4 border-yellow-400 rounded-full"></div>
+              <div className="flex flex-col items-center">
+                <span className="text-[10px] leading-none mb-[1px]">UT</span>
+                <div className="w-6 h-[1px] bg-white"></div>
+                <div className="w-6 h-[1px] bg-white mt-[1px]"></div>
+                <div className="w-6 h-[1px] bg-white mt-[1px]"></div>
+              </div>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[#23528b] font-bold text-lg leading-tight">Universitas Terbuka</span>
+              <span className="text-gray-500 text-xs italic">Indonesia Open University</span>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <span className="text-sm font-medium cursor-pointer flex items-center gap-1">
+              My courses (7) <ChevronDown size={14} />
+            </span>
+            <button className="bg-orange-500 hover:bg-orange-600 text-white px-3 py-1.5 rounded text-sm font-medium flex items-center gap-2">
+              <Settings size={14} /> Reset Page
+            </button>
+          </div>
+        </div>
+
+        {/* Bookmarks bar */}
+        <div className="bg-white border-b px-4 py-2 flex ml-10 md:ml-0">
+          <button className="bg-[#1e58a7] text-white text-xs px-3 py-1.5 rounded flex items-center gap-2 shadow-sm">
+            <Bookmark size={12} fill="white" /> Bookmarks
+          </button>
+        </div>
+
+        {/* Breadcrumbs */}
+        <div className="bg-[#f0f3f5] py-2 px-6 text-sm text-gray-600 flex items-center flex-wrap ml-10 md:ml-0 shadow-inner">
+          <span className="text-blue-600 hover:underline cursor-pointer">Dashboard</span>
+          <ChevronRight size={14} className="mx-1 text-gray-400" />
+          <span className="text-blue-600 hover:underline cursor-pointer">My courses</span>
+          <ChevronRight size={14} className="mx-1 text-gray-400" />
+          <span className="text-blue-600 hover:underline cursor-pointer">FSAP4301.76</span>
+          <ChevronRight size={14} className="mx-1 text-gray-400" />
+          <span className="text-blue-600 hover:underline cursor-pointer">Sesi 1</span>
+          <ChevronRight size={14} className="mx-1 text-gray-400" />
+          <span className="text-gray-800">Diskusi.1</span>
+        </div>
+
+        {/* Main Content Area */}
+        <div className="flex-1 p-6 md:p-8 ml-10 md:ml-0 max-w-6xl mx-auto w-full">
+          
+          {/* Action Buttons */}
+          <div className="flex gap-2 mb-8">
+            <button className="bg-[#1e58a7] hover:bg-blue-800 text-white px-4 py-2 rounded text-sm flex flex-col items-center justify-center w-24">
+              <LayoutDashboard size={18} className="mb-1" />
+              Dashboard
+            </button>
+            <button className="bg-[#1e58a7] hover:bg-blue-800 text-white px-4 py-2 rounded text-sm flex flex-col items-center justify-center w-24">
+              <Home size={18} className="mb-1" />
+              Site home
+            </button>
+          </div>
+
+          <div className="flex justify-end mb-4">
+            <button className="bg-white border border-gray-300 text-gray-700 px-3 py-1.5 rounded text-sm flex items-center gap-2 shadow-sm">
+              Course dashboard <Settings size={14} className="bg-[#1e58a7] text-white p-0.5 rounded" />
+            </button>
+          </div>
+
+          <h1 className="text-3xl font-normal text-gray-800 mb-6">Diskusi.1</h1>
+
+          {/* Status Box */}
+          <div className="bg-[#f8f9fa] border border-gray-100 p-4 rounded-md mb-8">
+            <div className="flex gap-3 mb-6">
+              <span className="bg-[#d4edda] text-[#155724] border border-[#c3e6cb] px-2 py-1 rounded text-xs flex items-center gap-1 font-medium">
+                <Check size={12} /> Done: <span className="font-normal text-gray-600">View</span>
+              </span>
+              <span className="bg-[#d4edda] text-[#155724] border border-[#c3e6cb] px-2 py-1 rounded text-xs flex items-center gap-1 font-medium">
+                <Check size={12} /> Done: <span className="font-normal text-gray-600">Post replies: 1</span>
+              </span>
+            </div>
+
+            <div className="border-t border-gray-200 pt-4">
+              <p className="text-gray-700 text-sm">
+                <span className="font-bold">Due:</span> Sunday, 19 April 2026, 11:59 PM
+              </p>
+            </div>
+          </div>
+
+          {/* Search & Controls */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-5 h-5 bg-gray-500 rounded-full text-white flex items-center justify-center text-xs font-bold cursor-help">?</div>
+              <div className="flex">
+                <input 
+                  type="text" 
+                  placeholder="Search forums" 
+                  className="border border-gray-300 rounded-l px-3 py-1.5 text-sm focus:outline-none focus:border-blue-500"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <button className="bg-white border border-l-0 border-gray-300 rounded-r px-3 py-1.5 text-gray-500 hover:bg-gray-50">
+                  <Search size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 w-full md:w-auto">
+              <select className="border border-gray-300 rounded px-3 py-1.5 text-sm text-gray-700 bg-white w-full md:w-auto">
+                <option>Display replies in nested form</option>
+              </select>
+              <button className="bg-[#34495e] text-white px-3 py-1.5 rounded text-sm flex items-center gap-1">
+                Settings <ChevronDown size={14} />
+              </button>
+            </div>
+          </div>
+
+          {/* Original Post */}
+          <div className="border border-gray-300 rounded-t bg-gray-100 p-4 pb-2">
+            <h3 className="font-bold text-gray-800 text-lg">Diskusi.1</h3>
+            <p className="text-xs text-gray-500 mt-1">Tuesday, 17 March 2026, 2:06 PM</p>
+          </div>
+          <div className="border border-t-0 border-gray-300 rounded-b bg-white p-6 shadow-sm mb-6">
+            <div className="text-sm text-gray-800 space-y-4 font-serif leading-relaxed">
+              <p>Hi all,</p>
+              <p>Having learned the materials in Session 1, now please discuss the following questions.</p>
+              <ol className="list-decimal pl-5 space-y-4">
+                <li>How do you distinguish between informal and formal English language and why do you think it is important to learn both languages?</li>
+                <li>
+                  Compare these two sentences.
+                  <div className="pl-6 mt-2 space-y-2">
+                    <p>A) Sorry, but we can't meet this deadline.</p>
+                    <p>B) We regret to inform you that we will not be able to meet this deadline.</p>
+                  </div>
+                  <p className="mt-2">What do you think is the difference between sentence A and sentence B? Explain your answer based on this week's learning material</p>
+                </li>
+                <li>How would you explain the difference between slang and colloquialism? Please provide 2 (two) examples of each.</li>
+              </ol>
+              <p>For question 1, 2, and 3, you can answer either in English or Indonesian.</p>
+            </div>
+            <div className="flex justify-end mt-6">
+              <button className="text-blue-600 text-sm hover:underline font-medium">Reply</button>
+            </div>
+          </div>
+
+          {/* User's Reply / Jawaban Berbentuk Paragraf Deskriptif */}
+          <div className="ml-8 md:ml-12 border border-blue-200 rounded-t bg-blue-50 p-4 pb-2">
+            <h3 className="font-bold text-[#1e58a7] text-lg">Re: Diskusi.1</h3>
+            <p className="text-xs text-gray-500 mt-1">Wednesday, 15 April 2026, 2:45 PM</p>
+          </div>
+          <div className="ml-8 md:ml-12 border border-t-0 border-blue-200 rounded-b bg-white p-6 shadow-sm mb-12">
+            <div className="text-sm text-gray-800 space-y-4 leading-relaxed text-justify">
+              <p>
+                <strong>Jawaban Diskusi:</strong>
+              </p>
+              <p className="indent-8">
+                Bahasa Inggris formal dan informal memiliki perbedaan mencolok yang terletak pada konteks penggunaannya, audiens yang dituju, serta struktur gramatikal dan kosa kata yang diaplikasikan. Bahasa Inggris formal umumnya digunakan dalam ranah akademik, bisnis, dan situasi resmi; ragam ini ditandai dengan penggunaan kalimat yang lebih kompleks, kosa kata yang profesional, serta sangat menghindari penggunaan singkatan (contractions). Sebaliknya, bahasa Inggris informal bersifat jauh lebih santai dan hangat, sering digunakan dalam percakapan sehari-hari dengan teman atau keluarga, serta sangat lazim menggunakan singkatan, idiom, dan tata bahasa yang lebih fleksibel. Mempelajari dan menguasai kedua ragam bahasa ini sangatlah krusial agar kita memiliki kompetensi sosiolinguistik yang baik; yakni kemampuan untuk beradaptasi, menempatkan diri, dan berkomunikasi secara efektif serta sopan menyesuaikan dengan situasi maupun latar belakang lawan bicara yang kita hadapi.
+              </p>
+              <p className="indent-8">
+                Perbedaan gaya bahasa tersebut dapat dilihat dengan jelas saat kita membandingkan kedua kalimat yang diberikan pada soal kedua. Kalimat A ("Sorry, but we can’t meet this deadline") merupakan representasi kuat dari bahasa informal karena menggunakan kata sapaan maaf yang kasual ("Sorry"), struktur yang singkat, serta memuat singkatan ("can’t"). Di sisi lain, kalimat B ("We regret to inform you that we will not be able to meet this deadline") adalah contoh sempurna dari kalimat formal. Kalimat ini terasa lebih resmi dan kaku karena menggunakan frasa baku yang menjunjung kesopanan profesional ("We regret to inform you"), struktur kalimat yang lebih panjang, dan secara sengaja menghindari singkatan ("will not be able to" sebagai ganti "can't"). Pemilihan antara kalimat A atau B ini sangat bergantung pada konteksnya; kalimat B sangat direkomendasikan untuk korespondensi bisnis atau klien resmi, sedangkan kalimat A bisa diterima jika diucapkan kepada rekan kerja internal yang sudah akrab.
+              </p>
+              <p className="indent-8">
+                Lebih jauh lagi, dalam spektrum bahasa informal, kita dapat membedakan antara slang dan kolokialisme (colloquialism). Slang merupakan ragam kosa kata tidak baku, seringkali bersifat musiman, yang secara eksklusif diciptakan dan dipahami oleh komunitas sosial atau kelompok usia tertentu saja (misalnya bahasa gaul remaja, komunitas gamer, dll). Contoh dari slang adalah kata "Salty" (merujuk pada perasaan kesal atau pahit hati) dan "Ghosting" (tindakan menghilang atau memutus komunikasi secara tiba-tiba tanpa kejelasan). Sementara itu, kolokialisme adalah ragam bahasa atau ungkapan percakapan sehari-hari yang sudah menjadi hal umum, mengakar, dan dipahami secara luas oleh hampir seluruh penutur asli dalam suatu wilayah atau budaya, meskipun tidak sesuai dengan kaidah bahasa tulisan formal. Contoh umum dari kolokialisme adalah penggunaan kata "Gonna" (kependekan lazim dari going to) dan "Wanna" (kependekan lazim dari want to). Dengan memahami perbedaan ini, pemelajar bahasa dapat menghindari kesalahan fatal, seperti menggunakan slang di dokumen formal atau terdengar terlalu kaku saat bercengkerama santai.
+              </p>
+            </div>
+            <div className="flex justify-end mt-6 gap-3">
+              <button className="text-blue-600 text-sm hover:underline font-medium">Edit</button>
+              <button className="text-blue-600 text-sm hover:underline font-medium">Delete</button>
+              <button className="text-blue-600 text-sm hover:underline font-medium">Reply</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
